@@ -13,6 +13,7 @@ class SegmentationTTAWrapper(nn.Module):
             (.forward(x) should return either torch.Tensor or Mapping[str, torch.Tensor])
         transforms (ttach.Compose): composition of test time transforms
         merge_mode (str): method to merge augmented predictions mean/gmean/max/min/sum/tsharpen
+            (`gmean` and `tsharpen` require non-negative outputs, e.g. after sigmoid/softmax)
         output_mask_key (str): if model output is `dict`, specify which key belong to `mask`
     """
 
@@ -57,6 +58,7 @@ class ClassificationTTAWrapper(nn.Module):
             (.forward(x) should return either torch.Tensor or Mapping[str, torch.Tensor])
         transforms (ttach.Compose): composition of test time transforms
         merge_mode (str): method to merge augmented predictions mean/gmean/max/min/sum/tsharpen
+            (`gmean` and `tsharpen` require non-negative outputs, e.g. after sigmoid/softmax)
         output_label_key (str): if model output is `dict`, specify which key belong to `label`
     """
 
@@ -102,6 +104,7 @@ class KeypointsTTAWrapper(nn.Module):
             (.forward(x) should return either torch.Tensor or Mapping[str, torch.Tensor])
         transforms (ttach.Compose): composition of test time transforms
         merge_mode (str): method to merge augmented predictions mean/gmean/max/min/sum/tsharpen
+            (`gmean` and `tsharpen` require non-negative values)
         output_keypoints_key (str): if model output is `dict`, specify which key belong to `label`
         scaled (bool): True if model return x, y scaled values in [0, 1], else False
 

@@ -26,12 +26,12 @@ Similar to what Data Augmentation is doing to the training set, the purpose of T
 import ttach as tta
 tta_model = tta.SegmentationTTAWrapper(model, tta.aliases.d4_transform(), merge_mode='mean')
 ```
-#####  Classification model wrapping [[docstring](ttach/wrappers.py#L52)]:
+#####  Classification model wrapping [[docstring](ttach/wrappers.py#L53)]:
 ```python
 tta_model = tta.ClassificationTTAWrapper(model, tta.aliases.five_crop_transform())
 ```
 
-#####  Keypoints model wrapping [[docstring](ttach/wrappers.py#L96)]:
+#####  Keypoints model wrapping [[docstring](ttach/wrappers.py#L98)]:
 ```python
 tta_model = tta.KeypointsTTAWrapper(model, tta.aliases.flip_transform(), scaled=True)
 ```
@@ -102,11 +102,13 @@ mask = mean(masks)
   
 ## Merge modes
  - mean
- - gmean (geometric mean)
+ - gmean (geometric mean; requires non-negative model outputs)
  - sum
  - max
  - min
- - tsharpen ([temperature sharpen](https://www.kaggle.com/c/severstal-steel-defect-detection/discussion/107716#latest-624046) with t=0.5)
+ - tsharpen ([temperature sharpen](https://www.kaggle.com/c/severstal-steel-defect-detection/discussion/107716#latest-624046) with t=0.5; requires non-negative model outputs)
+
+**Note**: `gmean` and `tsharpen` compute fractional powers and can produce `NaN` or invalid values on negative inputs. Apply `sigmoid` or `softmax` activation to model outputs before using these merge modes.
  
 ## Installation
 PyPI:
