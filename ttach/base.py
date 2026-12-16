@@ -118,6 +118,15 @@ class Compose:
 
 
 class Merger:
+    """Merge augmented predictions using the specified reduction mode.
+
+    Args:
+        type (str): merge mode ('mean', 'gmean', 'sum', 'max', 'min', or 'tsharpen').
+            'gmean' and 'tsharpen' require non-negative tensors (such as outputs
+            after sigmoid or softmax) because fractional powers of negative values
+            can produce NaN or invalid results.
+        n (int): number of augmented predictions to merge.
+    """
 
     def __init__(
             self,
